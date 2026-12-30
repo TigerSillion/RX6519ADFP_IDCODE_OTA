@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="630" viewBox="0 0 1100 630" role="img" aria-labelledby="title desc">
+<title id="title">RX651 configuration experiment: execution and observation</title><desc id="desc">Flow chart with driver relocation from flash to RAM and two blocking operations separated by debugger output. This is a static source-derived diagram, not a measurement.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#34536f"/></marker></defs>
+<rect width="1100" height="630" rx="24" fill="#f3f7fa"/>
+<g font-family="system-ui, sans-serif" fill="#183348">
+<text x="42" y="48" font-size="28" font-weight="700">Where does the CPU execute? / CPU 从哪里取指？</text>
+<text x="42" y="80" font-size="16">Source-derived sequence • 源码推导 • no hardware trace / 非实测波形</text>
+<rect x="42" y="112" width="350" height="132" rx="14" fill="#e1eaf2" stroke="#34536f" stroke-width="2"/>
+<text x="62" y="143" font-size="21" font-weight="bold">Flash / ROM</text>
+<text x="62" y="173" font-size="18">PFRAM: load image / 装载映像</text>
+<text x="62" y="204" font-size="18">R_FLASH_Open()</text>
+<rect x="706" y="112" width="350" height="132" rx="14" fill="#dff3e9" stroke="#25755d" stroke-width="2"/>
+<text x="726" y="143" font-size="21" font-weight="bold">RAM</text>
+<text x="726" y="173" font-size="18">RPFRAM: run area / 执行区</text>
+<text x="726" y="204" font-size="18">2,288 B in historical map</text>
+<path d="M392 190 H700" fill="none" stroke="#34536f" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="549" y="171" text-anchor="middle" font-size="17">R_FlashCodeCopy()</text>
+<path d="M882 244 V267 H168 V294" fill="none" stroke="#34536f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="42" y="300" width="255" height="118" rx="13" fill="#e6f3ed" stroke="#25755d" stroke-width="2"/>
+<text x="60" y="329" font-size="18" font-weight="bold">Operation A / 操作 A</text><text x="60" y="358" font-size="16">Maskable IRQs off</text><text x="60" y="387" font-size="16">Wait / 等待 FRDY</text>
+<rect x="337" y="300" width="200" height="118" rx="13" fill="#e1eaf2" stroke="#34536f" stroke-width="2"/>
+<text x="352" y="329" font-size="18" font-weight="bold">Observe / 观察</text><text x="352" y="358" font-size="16">IRQ on / 恢复</text><text x="352" y="387" font-size="16">Read and print</text>
+<rect x="577" y="300" width="255" height="118" rx="13" fill="#e6f3ed" stroke="#25755d" stroke-width="2"/>
+<text x="595" y="329" font-size="18" font-weight="bold">Operation B / 操作 B</text><text x="595" y="358" font-size="16">Maskable IRQs off</text><text x="595" y="387" font-size="16">Wait / 等待 FRDY</text>
+<rect x="872" y="300" width="184" height="118" rx="13" fill="#e1eaf2" stroke="#34536f" stroke-width="2"/>
+<text x="886" y="329" font-size="17" font-weight="bold">Observe / 观察</text><text x="886" y="358" font-size="16">Read and print</text><text x="886" y="387" font-size="16">Final loop</text>
+<g stroke="#34536f" stroke-width="2.5" marker-end="url(#arrow)"><path d="M297 359 H331"/><path d="M537 359 H571"/><path d="M832 359 H866"/></g>
+<rect x="42" y="456" width="1014" height="130" rx="14" fill="#fff1d9" stroke="#a36b13" stroke-width="2"/>
+<text x="64" y="487" font-size="20" font-weight="bold">What the printout does not prove / 打印不能证明的事</text>
+<text x="64" y="521" font-size="17">FRDY and output alone do not prove correct programming, reset-state verification or recovery.</text>
+<text x="64" y="554" font-size="17">FRDY 和输出不等于写入成功、复位后的状态验证或异常恢复。真实配置必须受授权保护。</text>
+</g></svg>
