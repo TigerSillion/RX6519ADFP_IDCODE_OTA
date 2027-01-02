@@ -1,0 +1,32 @@
+<svg xml:lang="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1100" height="630" viewBox="0 0 1100 630" role="img" aria-labelledby="title desc">
+<title id="title">RX651 配置实验：执行位置与观察流程</title><desc id="desc">Flash 驱动搬运至 RAM 后，执行两个阻塞操作，中间通过调试器输出。由源码静态推导，非实测。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#34536f"/></marker></defs>
+<rect width="1100" height="630" rx="24" fill="#f3f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#183348">
+<text x="42" y="48" font-size="28" font-weight="700">CPU 从哪里取指？</text>
+<text x="42" y="80" font-size="16">流程由源码推导 · 非硬件实测波形</text>
+<rect x="42" y="112" width="350" height="132" rx="14" fill="#e1eaf2" stroke="#34536f" stroke-width="2"/>
+<text x="62" y="143" font-size="21" font-weight="bold">Flash / ROM</text>
+<text x="62" y="173" font-size="18">PFRAM：装载映像</text>
+<text x="62" y="204" font-size="18">R_FLASH_Open()</text>
+<rect x="706" y="112" width="350" height="132" rx="14" fill="#dff3e9" stroke="#25755d" stroke-width="2"/>
+<text x="726" y="143" font-size="21" font-weight="bold">RAM</text>
+<text x="726" y="173" font-size="18">RPFRAM：执行区</text>
+<text x="726" y="204" font-size="18">历史 MAP 中为 2,288 B</text>
+<path d="M392 190 H700" fill="none" stroke="#34536f" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="549" y="171" text-anchor="middle" font-size="17">R_FlashCodeCopy()</text>
+<path d="M882 244 V267 H168 V294" fill="none" stroke="#34536f" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="42" y="300" width="255" height="118" rx="13" fill="#e6f3ed" stroke="#25755d" stroke-width="2"/>
+<text x="60" y="329" font-size="18" font-weight="bold">操作 A</text><text x="60" y="358" font-size="16">屏蔽可屏蔽中断</text><text x="60" y="387" font-size="16">等待 FRDY</text>
+<rect x="337" y="300" width="200" height="118" rx="13" fill="#e1eaf2" stroke="#34536f" stroke-width="2"/>
+<text x="352" y="329" font-size="18" font-weight="bold">观察</text><text x="352" y="358" font-size="16">恢复中断</text><text x="352" y="387" font-size="16">读取并打印</text>
+<rect x="577" y="300" width="255" height="118" rx="13" fill="#e6f3ed" stroke="#25755d" stroke-width="2"/>
+<text x="595" y="329" font-size="18" font-weight="bold">操作 B</text><text x="595" y="358" font-size="16">屏蔽可屏蔽中断</text><text x="595" y="387" font-size="16">等待 FRDY</text>
+<rect x="872" y="300" width="184" height="118" rx="13" fill="#e1eaf2" stroke="#34536f" stroke-width="2"/>
+<text x="886" y="329" font-size="17" font-weight="bold">观察</text><text x="886" y="358" font-size="16">读取并打印</text><text x="886" y="387" font-size="16">最终循环</text>
+<g stroke="#34536f" stroke-width="2.5" marker-end="url(#arrow)"><path d="M297 359 H331"/><path d="M537 359 H571"/><path d="M832 359 H866"/></g>
+<rect x="42" y="456" width="1014" height="130" rx="14" fill="#fff1d9" stroke="#a36b13" stroke-width="2"/>
+<text x="64" y="487" font-size="20" font-weight="bold">打印不能证明的事</text>
+<text x="64" y="521" font-size="17">仅凭 FRDY 和打印输出，不能证明配置写入正确、复位后验证通过或异常可以恢复。</text>
+<text x="64" y="554" font-size="17">真实配置必须在授权保护下操作。</text>
+</g></svg>

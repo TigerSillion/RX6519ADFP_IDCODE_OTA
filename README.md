@@ -8,7 +8,7 @@
 
 > **实验边界**：工程会写入影响芯片访问权限的非易失配置，并在调试输出中打印配置数据。不要直接下载到量产板、陌生设备或任何保存真实凭据的芯片上。本文只讲执行位置、时钟和验证思路，不公开实际 IDCODE 值或配置写入指令序列。真实授权配置的修改应由设备所有者按适用的 RX651 硬件手册、权限策略和批准流程完成。
 
-![Flash 驱动的运行位置与实验流程](docs/flash-execution-flow.svg)
+![Flash 驱动的运行位置与实验流程](docs/flash-execution-flow-zh.svg)
 
 ## 1. 先把现场还原出来：到底用了什么？
 
@@ -52,7 +52,7 @@
 
 以下取自 **历史** [链接文件](https://github.com/TigerSillion/RX6519ADFP_IDCODE_OTA/blob/932623dfda3f88d94306dee5b46b0c2308f4864c/DefaultBuild/RX6519ADFP_IDCODE_OTA.clnk) 和 [MAP 段表](https://github.com/TigerSillion/RX6519ADFP_IDCODE_OTA/blob/932623dfda3f88d94306dee5b46b0c2308f4864c/DefaultBuild/RX6519ADFP_IDCODE_OTA.map#L58-L124)：
 
-![MAP 地址对应关系](docs/map-ram-copy.svg)
+![MAP 地址对应关系](docs/map-ram-copy-zh.svg)
 
 | 对象 | 起止地址 | 大小 / 意义 |
 |---|---|---|

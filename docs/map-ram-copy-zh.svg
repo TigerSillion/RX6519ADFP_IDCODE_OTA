@@ -1,0 +1,26 @@
+<svg xml:lang="zh-CN" xmlns="http://www.w3.org/2000/svg" width="1100" height="540" viewBox="0 0 1100 540" role="img" aria-labelledby="title desc">
+<title id="title">RX651 Flash 驱动 RAM 执行区的历史链接 MAP</title><desc id="desc">PFRAM 的 Flash 装载段与 RPFRAM 的执行段长度均为 2288 字节；示意图不按比例。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#34536f"/></marker></defs>
+<rect width="1100" height="540" rx="24" fill="#f3f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, PingFang SC, sans-serif" fill="#183348">
+<text x="42" y="48" font-size="28" font-weight="700">一份驱动，两种地址</text>
+<text x="42" y="78" font-size="16">2025-11-04 历史 MAP 记录 · 示意图不按比例</text>
+<text x="80" y="126" font-size="21" font-weight="bold">Flash 装载地址</text>
+<text x="682" y="126" font-size="21" font-weight="bold">RAM 执行地址</text>
+<rect x="80" y="150" width="350" height="78" rx="10" fill="#d8e6f1" stroke="#34536f" stroke-width="2"/>
+<text x="100" y="179" font-size="17">PResetPRG</text><text x="100" y="206" font-size="16">0xFFF00000 ... 0xFFF00055</text>
+<rect x="80" y="252" width="350" height="106" rx="10" fill="#d5e5f4" stroke="#34536f" stroke-width="2"/>
+<text x="100" y="283" font-size="19" font-weight="bold">PFRAM</text>
+<text x="100" y="311" font-size="16">0xFFF03DB3 ... 0xFFF046A2</text>
+<text x="100" y="339" font-size="17">0x8F0 = 2,288 字节</text>
+<rect x="682" y="252" width="350" height="106" rx="10" fill="#dff3e9" stroke="#25755d" stroke-width="2"/>
+<text x="702" y="283" font-size="19" font-weight="bold">RPFRAM</text>
+<text x="702" y="311" font-size="16">0x00001EDC ... 0x000027CB</text>
+<text x="702" y="339" font-size="17">0x8F0 = 2,288 字节</text>
+<path d="M430 302 H676" stroke="#34536f" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<text x="552" y="281" text-anchor="middle" font-size="16">R_FlashCodeCopy</text>
+<rect x="80" y="393" width="952" height="109" rx="12" fill="#fff1d9" stroke="#a36b13" stroke-width="2"/>
+<text x="99" y="425" font-size="19" font-weight="bold">核验： -rom=PFRAM=RPFRAM</text>
+<text x="99" y="457" font-size="17">两段长度相同，目标符号落在 RAM 地址范围内。</text>
+<text x="99" y="484" font-size="17">向量表与所有下级调用仍需检查。</text>
+</g></svg>
